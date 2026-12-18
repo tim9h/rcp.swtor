@@ -70,8 +70,8 @@
 
 		<dependency>
 			<groupId>dev.tim9h</groupId>
-			<artifactId>swtor.parser</artifactId>
-			<version>1.0.0</version>
+			<artifactId>yatorp</artifactId>
+			<version>2.0.0</version>
 		</dependency>
 
 	</dependencies>
@@ -118,8 +118,7 @@
 						<configuration>
 							<artifactSet>
 								<includes>
-									<include>dev.tim9h:swtor.parser</include>
-									<include>com.profesorfalken:jPowerShell</include>
+									<include>dev.tim9h:yatorp</include>
 								</includes>
 							</artifactSet>
 						</configuration>
