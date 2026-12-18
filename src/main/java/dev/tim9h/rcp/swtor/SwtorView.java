@@ -12,7 +12,6 @@ import java.util.concurrent.CompletableFuture;
 
 import javax.swing.filechooser.FileSystemView;
 
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.Logger;
 
 import com.google.inject.Inject;
@@ -26,7 +25,8 @@ import dev.tim9h.rcp.spi.Plugin;
 import dev.tim9h.rcp.swtor.loadingscreen.LoadingScreenWatcher;
 import dev.tim9h.rcp.swtor.logpurger.CombatLogPurger;
 import dev.tim9h.swtor.parser.CombatLogWatcher;
-import dev.tim9h.swtor.parser.bean.CombatLog;
+import dev.tim9h.swtor.parser.bean.AreaEntered;
+import dev.tim9h.swtor.parser.bean.CombatLogEvent;
 
 public class SwtorView implements Plugin {
 
@@ -72,6 +72,7 @@ public class SwtorView implements Plugin {
 		combatLogPurger.initCombatLogPurgerScheduler();
 	}
 
+	@SuppressWarnings("null")
 	@Override
 	public Optional<List<Mode>> getModes() {
 		return Optional.of(Arrays.asList(new Mode() {
@@ -96,7 +97,7 @@ public class SwtorView implements Plugin {
 
 			@Override
 			public void onEnable() {
-				combatLogWatcher.startWatching(log -> acceptLog(log));
+				combatLogWatcher.startWatchingEvents(log -> acceptLog(log));
 				eventManager.echo("Parsing SWToR Combatlogs");
 
 			}
@@ -131,10 +132,10 @@ public class SwtorView implements Plugin {
 				}).build();
 	}
 
-	private void acceptLog(CombatLog log) {
-		if ("AreaEntered".equals(log.getEffect().getEvent()) && StringUtils.isNotBlank(log.getEffect().getArea())) {
-			logger.info(() -> log.getSource().getName() + " entered" + log.getEffect().getArea());
-			eventManager.showToast(log.getEffect().getEffect(), log.getEffect().getArea());
+	private void acceptLog(CombatLogEvent log) {
+		if (log.payload() instanceof AreaEntered area) {
+			logger.info(() -> log.source().displayName() + " entered " + area.areaName());
+			eventManager.post("tts", area.areaName());
 		}
 	}
 

@@ -8,6 +8,5 @@ module rcp.swtor {
 	requires java.desktop;
 	requires org.apache.commons.io;
 	requires org.apache.commons.lang3;
-	requires jPowerShell;
-	requires swtor.parser;
+	requires yatorp;
 }
